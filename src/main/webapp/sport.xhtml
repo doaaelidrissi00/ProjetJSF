@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:c="jakarta.tags.core">
+
+<ui:composition template="_template.xhtml">
+
+    <!-- STYLE -->
+
+    <ui:define name="style">
+
+        label {
+            display: inline-block;
+            width: 150px;
+            text-align: right;
+            margin: 5px;
+        }
+
+        .labelTop {
+            vertical-align: top;
+        }
+
+        .zoneSaisie {
+            width: 150px;
+        }
+
+    </ui:define>
+
+    <!-- TITLE -->
+
+    <ui:define name="title">
+
+        Ajout d'un sport
+
+    </ui:define>
+
+    <!-- CONTENT -->
+
+    <ui:define name="content">
+
+        <h:form>
+
+            <!-- NOM -->
+
+            <div>
+
+                <h:outputLabel
+                    for="nom"
+                    value="#{msgs['sport.label.nom']}" />
+
+                <h:inputText
+                    id="nom"
+                    maxlength="30"
+
+                    value="#{sportMB.nouveauSport.nom}"
+
+                    styleClass="zoneSaisie">
+
+                    <f:validator
+                        validatorId="ObligatoireValidator"/>
+
+                </h:inputText>
+
+                <h:message for="nom"/>
+
+            </div>
+
+            <!-- TERRAINS -->
+
+            <div>
+
+                <h:outputLabel
+                    for="terrains"
+
+                    value="#{msgs['sport.label.terrains']}"
+
+                    styleClass="labelTop"/>
+
+                <h:selectManyListbox
+                    id="terrains"
+
+                    value="#{sportMB.nouveauSport.terrainsCompatibles}"
+
+                    styleClass="zoneSaisie"
+
+                    converter="TerrainConverter"
+
+                    validatorMessage=
+                    "#{msgs['sport.erreur.terrains']}">
+
+                    <f:selectItems
+                        value="#{sportMB.terrains}"
+
+                        var="t"
+
+                        itemLabel="#{t.code}"
+
+                        itemValue="#{t}"/>
+
+                    <f:validateRequired/>
+
+                </h:selectManyListbox>
+
+                <h:message for="terrains"/>
+
+            </div>
+
+            <!-- NOMBRE JOUEURS -->
+
+            <div>
+
+                <h:outputLabel
+                    for="nombreJoueurs"
+
+                    value=
+                    "#{msgs['sport.label.nombreJoueurs']}"/>
+
+                <h:inputText
+                    id="nombreJoueurs"
+
+                    value=
+                    "#{sportMB.nouveauSport.nombreJoueurs}"
+
+                    styleClass="zoneSaisie"
+
+                    validatorMessage=
+                    "Le nombre doit être entre 1 et 10">
+
+                    <f:validateLongRange
+                        minimum="1"
+                        maximum="10"/>
+
+                </h:inputText>
+
+                <h:message for="nombreJoueurs"/>
+
+            </div>
+
+            <!-- BOUTON -->
+
+            <div>
+
+                <h:commandButton
+
+                    value="#{msgs['sport.bouton.valider']}"
+
+                    action="#{sportMB.ajouterLeSport}"
+
+                    styleClass="zoneSaisie"/>
+
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+
+</html>

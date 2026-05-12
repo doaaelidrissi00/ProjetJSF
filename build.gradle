@@ -1,0 +1,29 @@
+apply plugin: 'java'
+apply plugin: 'jacoco'
+apply plugin: 'war'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    providedCompile 'jakarta.platform:jakarta.jakartaee-web-api:10.0.0'
+  //API servlet inclut dans jakarta EE 10
+   // compileOnly "jakarta.servlet:jakarta.servlet-api:6.0.0" 
+   //APÏ jsp inclut dans jakarta EE 10
+   // compileOnly group: 'jakarta.servlet.jsp', name: 'jakarta.servlet.jsp-api', version: '4.0.0' 
+// API JSTL inclut dans jakarta EE 10
+ //   'jakarta.servlet.jsp.jstl', version: '3.0.0' 
+//API JDBC et JPA pour une base de données
+ //implementation group: 'mysql', name: 'mysql-connector-java', version: '8.0.32'
+ //implementation group: 'org.hibernate.orm', name: 'hibernate-core', version: '6.4.4.Final'
+
+// API JSF
+// compileOnly 'jakarta.faces:jakarta.faces-api:4.0.0' inclut déja dans API Jakarta EE 10
+//aussi api CDI 4.0 est inclut
+//API Bean Validation pour valider les données 
+//ne pas utiliser l'api suivante deja incluse dans jakarta EE 10 et glassFish
+// implementation 'org.hibernate.validator:hibernate-validator:7.0.2.Final'} 
+
+    testImplementation     'junit:junit:4.13'
+}

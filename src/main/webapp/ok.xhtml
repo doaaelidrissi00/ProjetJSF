@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html  xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        xmlns:ui="jakarta.faces.facelets"
+	xmlns:c="jakarta.tags.core">
+
+    <ui:composition template="_template.xhtml"> 
+        <ui:define name="title"> 
+            Confirmation d'ajout d'un sport 
+        </ui:define> 
+        <ui:define name="content"> 
+        	 <div>
+        		<h:outputFormat value="#{msgs['sport.confirmation.creation']}"> 
+				    <f:param value="#{sportMB.nouveauSport.nom}"></f:param> 
+				</h:outputFormat>
+        	</div>  
+            <div>
+            	Nom : #{sportMB.nouveauSport.nom} 
+            </div>
+            <div>     
+	            Terrains autorisés : 
+	            <c:forEach 
+	                items="#{sportMB.nouveauSport.terrainsCompatibles}"  
+	                var="terrain">
+	                #{terrain.code}
+	            </c:forEach> 
+            </div>
+            <div> 
+            	nombre de joueurs : #{sportMB.nouveauSport.nombreJoueurs}
+            </div> 
+        </ui:define> 
+    </ui:composition> 
+</html>
